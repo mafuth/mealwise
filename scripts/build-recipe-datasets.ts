@@ -109,6 +109,19 @@ async function readLonumedhu(): Promise<LonumedhuRecipe[]> {
 	}
 }
 
+async function readExistingIngredientIds(): Promise<{ ids: Map<string, number>; nextId: number }> {
+	const ids = new Map<string, number>();
+	for (const filename of ['meals.json', 'drinks.json']) {
+		try {
+			const dataset = JSON.parse(await readFile(resolve(outputDir, filename), 'utf8')) as RecipeDataset;
+			for (const ingredient of dataset.ingredients) ids.set(`${ingredient.recipe_id}:${ingredient.position}`, ingredient.id);
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+		}
+	}
+	return { ids, nextId: Math.max(0, ...ids.values()) + 1 };
+}
+
 function isLonumedhuDrink(recipe: LonumedhuRecipe): boolean {
 	return recipe.categories.some((category) => /\b(drinks?|beverages?)\b/i.test(category));
 }
@@ -154,6 +167,7 @@ const [mealRows, drinkRows, lonumedhuRows] = await Promise.all([
 	readSource(resolve(rawDir, 'thecocktaildb-drinks.json'), 'drinks'),
 	readLonumedhu()
 ]);
+const existingIngredients = await readExistingIngredientIds();
 
 const meals = makeDataset(mealRows, 'meal', 20, 1, 1);
 const lonumedhuDrinks = lonumedhuRows.filter(isLonumedhuDrink);
@@ -161,6 +175,10 @@ const lonumedhuMeals = lonumedhuRows.filter((recipe) => !isLonumedhuDrink(recipe
 appendLonumedhu(meals, lonumedhuMeals, 'meal');
 const drinks = makeDataset(drinkRows, 'drink', 15, meals.nextRecipeId, meals.nextIngredientId);
 appendLonumedhu(drinks, lonumedhuDrinks, 'drink');
+let nextIngredientId = existingIngredients.nextId;
+for (const ingredient of [...meals.dataset.ingredients, ...drinks.dataset.ingredients]) {
+	ingredient.id = existingIngredients.ids.get(`${ingredient.recipe_id}:${ingredient.position}`) ?? nextIngredientId++;
+}
 const backgroundImages = [...meals.dataset.recipes, ...drinks.dataset.recipes]
 	.filter((recipe) => recipe.haram === false && recipe.thumbnail)
 	.map(({ id, category, thumbnail }) => ({ id, category, thumbnail }));
