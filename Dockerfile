@@ -22,6 +22,7 @@ ENV PORT=3000
 
 COPY --from=builder --chown=node:node /app/build ./build
 COPY --from=builder --chown=node:node /app/package.json ./package.json
+COPY --from=builder --chown=node:node /app/static/data ./static/data
 COPY --from=production-deps --chown=node:node /app/node_modules ./node_modules
 
 USER node
