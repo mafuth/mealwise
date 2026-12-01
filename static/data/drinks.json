@@ -10274,7 +10274,7 @@
       "recipe_id": 1502,
       "position": 2,
       "name": "Lemon",
-      "measure": "Juice of 1/2"
+      "measure": "Juice of 1/2 + 1 slice"
     },
     {
       "id": 16824,
@@ -10289,13 +10289,6 @@
       "position": 4,
       "name": "Egg white",
       "measure": "1"
-    },
-    {
-      "id": 16826,
-      "recipe_id": 1502,
-      "position": 5,
-      "name": "Lemon",
-      "measure": "1 slice"
     },
     {
       "id": 16827,
@@ -10792,7 +10785,7 @@
       "recipe_id": 1520,
       "position": 5,
       "name": "Vodka",
-      "measure": "1 1/2 cup"
+      "measure": "1 1/2 cups"
     },
     {
       "id": 21707,
@@ -10995,7 +10988,7 @@
       "recipe_id": 1528,
       "position": 2,
       "name": "Sugar",
-      "measure": "1 1/2 cup"
+      "measure": "1 1/2 cups"
     },
     {
       "id": 16926,
@@ -11485,7 +11478,7 @@
       "recipe_id": 1548,
       "position": 2,
       "name": "Sugar",
-      "measure": "1/4 cup"
+      "measure": "½ cup"
     },
     {
       "id": 17002,
@@ -11535,13 +11528,6 @@
       "position": 9,
       "name": "Egg white",
       "measure": "6"
-    },
-    {
-      "id": 21733,
-      "recipe_id": 1548,
-      "position": 10,
-      "name": "Sugar",
-      "measure": "1/4 cup"
     },
     {
       "id": 21734,
@@ -11975,28 +11961,14 @@
       "recipe_id": 1562,
       "position": 3,
       "name": "Lemon",
-      "measure": "Juice of 1/4"
+      "measure": "Juice of 1/4 + 1 slice"
     },
     {
       "id": 17067,
       "recipe_id": 1562,
       "position": 4,
       "name": "Lime",
-      "measure": "Juice of 1/2"
-    },
-    {
-      "id": 17068,
-      "recipe_id": 1562,
-      "position": 5,
-      "name": "Lemon",
-      "measure": "1 slice"
-    },
-    {
-      "id": 21744,
-      "recipe_id": 1562,
-      "position": 6,
-      "name": "Lime",
-      "measure": "1 slice"
+      "measure": "Juice of 1/2 + 1 slice"
     },
     {
       "id": 17069,
@@ -13455,7 +13427,7 @@
       "measure": null
     },
     {
-      "id": 17276,
+      "id": 22189,
       "recipe_id": 1615,
       "position": 4,
       "name": "Sherbet",
@@ -13753,7 +13725,7 @@
       "recipe_id": 1626,
       "position": 2,
       "name": "Half-and-half",
-      "measure": "1 1/4 cup"
+      "measure": "1 1/4 cups"
     },
     {
       "id": 17320,
@@ -14460,7 +14432,7 @@
       "recipe_id": 1654,
       "position": 1,
       "name": "Kiwi",
-      "measure": "1/2"
+      "measure": "1/2 + Garnish with"
     },
     {
       "id": 17420,
@@ -14475,13 +14447,6 @@
       "position": 3,
       "name": "Vodka",
       "measure": "1 1/2 oz"
-    },
-    {
-      "id": 17422,
-      "recipe_id": 1654,
-      "position": 4,
-      "name": "Kiwi",
-      "measure": "Garnish with"
     },
     {
       "id": 17424,
@@ -15272,7 +15237,7 @@
       "recipe_id": 1684,
       "position": 2,
       "name": "Water",
-      "measure": "1 1/4 cup cold"
+      "measure": "1 1/4 cups cold"
     },
     {
       "id": 17537,
@@ -15881,7 +15846,7 @@
       "recipe_id": 1704,
       "position": 2,
       "name": "Mango",
-      "measure": "1 Fresh"
+      "measure": "1 Fresh + Garnish with"
     },
     {
       "id": 17626,
@@ -15910,13 +15875,6 @@
       "position": 6,
       "name": "Soda Water",
       "measure": "Top"
-    },
-    {
-      "id": 21841,
-      "recipe_id": 1704,
-      "position": 7,
-      "name": "Mango",
-      "measure": "Garnish with"
     },
     {
       "id": 17629,
@@ -16106,13 +16064,6 @@
       "position": 4,
       "name": "Red wine",
       "measure": "(Claret)"
-    },
-    {
-      "id": 21847,
-      "recipe_id": 1711,
-      "position": 5,
-      "name": "Lemon",
-      "measure": null
     },
     {
       "id": 21848,
@@ -17512,7 +17463,7 @@
       "recipe_id": 1762,
       "position": 1,
       "name": "Light rum",
-      "measure": "1 1/2"
+      "measure": "1 1/2 1/2"
     },
     {
       "id": 17855,
@@ -18002,7 +17953,7 @@
       "recipe_id": 1779,
       "position": 6,
       "name": "Vanilla extract",
-      "measure": "2 drop"
+      "measure": "2 drops"
     },
     {
       "id": 21894,
@@ -18772,7 +18723,7 @@
       "recipe_id": 1807,
       "position": 3,
       "name": "Vodka",
-      "measure": "1 1/2 cup"
+      "measure": "1 1/2 cups"
     },
     {
       "id": 18036,
@@ -19318,7 +19269,7 @@
       "recipe_id": 1825,
       "position": 2,
       "name": "Lemon",
-      "measure": "Juice of 1/2"
+      "measure": "Juice of 1/2 + 1/2 slice"
     },
     {
       "id": 18115,
@@ -19326,13 +19277,6 @@
       "position": 3,
       "name": "Powdered sugar",
       "measure": "1 tsp"
-    },
-    {
-      "id": 18116,
-      "recipe_id": 1825,
-      "position": 4,
-      "name": "Lemon",
-      "measure": "1/2 slice"
     },
     {
       "id": 18117,
@@ -20221,7 +20165,7 @@
       "recipe_id": 1859,
       "position": 2,
       "name": "Lemon",
-      "measure": "Juice of 1/2"
+      "measure": "Juice of 1/2 + 1/2 slice"
     },
     {
       "id": 18244,
@@ -20236,13 +20180,6 @@
       "position": 4,
       "name": "Cherry",
       "measure": "1"
-    },
-    {
-      "id": 21962,
-      "recipe_id": 1859,
-      "position": 5,
-      "name": "Lemon",
-      "measure": "1/2 slice"
     },
     {
       "id": 18245,
@@ -22265,7 +22202,7 @@
       "recipe_id": 1932,
       "position": 3,
       "name": "Frangelico",
-      "measure": "1 1/2"
+      "measure": "1 1/2 1/2"
     },
     {
       "id": 22010,
@@ -22363,7 +22300,7 @@
       "recipe_id": 1936,
       "position": 2,
       "name": "Water",
-      "measure": "3/4 cup"
+      "measure": "1 ¼ cups"
     },
     {
       "id": 18556,
@@ -22387,13 +22324,6 @@
       "measure": "1/2 cup pure"
     },
     {
-      "id": 18559,
-      "recipe_id": 1936,
-      "position": 6,
-      "name": "Water",
-      "measure": "1/2 cup"
-    },
-    {
       "id": 18560,
       "recipe_id": 1936,
       "position": 7,
@@ -22405,21 +22335,7 @@
       "recipe_id": 1936,
       "position": 8,
       "name": "Food coloring",
-      "measure": "3 drops yellow"
-    },
-    {
-      "id": 18562,
-      "recipe_id": 1936,
-      "position": 9,
-      "name": "Food coloring",
-      "measure": "6 drops red"
-    },
-    {
-      "id": 18563,
-      "recipe_id": 1936,
-      "position": 10,
-      "name": "Food coloring",
-      "measure": "2 drops blue"
+      "measure": "3 drops yellow + 6 drops red + 2 drops blue"
     },
     {
       "id": 18564,
@@ -22482,7 +22398,7 @@
       "recipe_id": 1937,
       "position": 8,
       "name": "Vodka",
-      "measure": "1.5 cup"
+      "measure": "1.5 cups"
     },
     {
       "id": 22017,
@@ -22503,14 +22419,7 @@
       "recipe_id": 1937,
       "position": 11,
       "name": "Food coloring",
-      "measure": "1 drop yellow"
-    },
-    {
-      "id": 22020,
-      "recipe_id": 1937,
-      "position": 12,
-      "name": "Food coloring",
-      "measure": "1 drop green"
+      "measure": "1 drop yellow + 1 drop green"
     },
     {
       "id": 18569,
@@ -22531,7 +22440,7 @@
       "recipe_id": 1938,
       "position": 3,
       "name": "Sugar",
-      "measure": "1 1/3 cup superfine"
+      "measure": "1 1/3 cups superfine"
     },
     {
       "id": 18572,
@@ -22601,7 +22510,7 @@
       "recipe_id": 1941,
       "position": 2,
       "name": "Honey",
-      "measure": "1 1/2 cup mild"
+      "measure": "1 1/2 cups mild"
     },
     {
       "id": 18584,
@@ -23063,14 +22972,7 @@
       "recipe_id": 1956,
       "position": 3,
       "name": "Lime",
-      "measure": "Juice of 1"
-    },
-    {
-      "id": 22035,
-      "recipe_id": 1956,
-      "position": 4,
-      "name": "Lime",
-      "measure": "1"
+      "measure": "Juice of 1 + 1"
     },
     {
       "id": 18649,
@@ -24274,7 +24176,7 @@
       "recipe_id": 2001,
       "position": 2,
       "name": "Lemon",
-      "measure": "Juice of 1/2"
+      "measure": "Juice of 1/2 + 1/2 slice"
     },
     {
       "id": 18823,
@@ -24282,13 +24184,6 @@
       "position": 3,
       "name": "Powdered sugar",
       "measure": "1/2 tsp"
-    },
-    {
-      "id": 18824,
-      "recipe_id": 2001,
-      "position": 4,
-      "name": "Lemon",
-      "measure": "1/2 slice"
     },
     {
       "id": 18825,
@@ -24659,7 +24554,7 @@
       "recipe_id": 2016,
       "position": 1,
       "name": "Strawberries",
-      "measure": "1 1/2 cup"
+      "measure": "1 1/2 cups"
     },
     {
       "id": 18876,
@@ -24764,7 +24659,7 @@
       "recipe_id": 2018,
       "position": 5,
       "name": "Pineapple",
-      "measure": "1 1/2 cup"
+      "measure": "1 1/2 cups"
     },
     {
       "id": 22068,
@@ -25107,14 +25002,7 @@
       "recipe_id": 2028,
       "position": 4,
       "name": "Lemon-lime soda",
-      "measure": "12 oz"
-    },
-    {
-      "id": 18944,
-      "recipe_id": 2028,
-      "position": 5,
-      "name": "Lemon-lime soda",
-      "measure": "12 oz"
+      "measure": "24 oz"
     },
     {
       "id": 18945,
@@ -26297,14 +26185,14 @@
       "recipe_id": 2071,
       "position": 1,
       "name": "Watermelon",
-      "measure": "1/2 cup"
+      "measure": "1/2 cup + Garnish with"
     },
     {
       "id": 19114,
       "recipe_id": 2071,
       "position": 2,
       "name": "Mint",
-      "measure": "5"
+      "measure": "5 + Garnish with"
     },
     {
       "id": 19115,
@@ -26326,20 +26214,6 @@
       "position": 5,
       "name": "Tequila",
       "measure": "1 shot"
-    },
-    {
-      "id": 19118,
-      "recipe_id": 2071,
-      "position": 6,
-      "name": "Watermelon",
-      "measure": "Garnish with"
-    },
-    {
-      "id": 19119,
-      "recipe_id": 2071,
-      "position": 7,
-      "name": "Mint",
-      "measure": "Garnish with"
     },
     {
       "id": 19120,
@@ -26689,7 +26563,7 @@
       "recipe_id": 2083,
       "position": 3,
       "name": "chilled water",
-      "measure": "1 ¼cup"
+      "measure": "1 ¼ cups"
     },
     {
       "id": 19169,
@@ -26731,14 +26605,14 @@
       "recipe_id": 2084,
       "position": 3,
       "name": "water",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19175,
       "recipe_id": 2084,
       "position": 4,
       "name": "Fresh Morning Honey",
-      "measure": "1 ½tbsp"
+      "measure": "1 ½ tbsp"
     },
     {
       "id": 19176,
@@ -26759,14 +26633,14 @@
       "recipe_id": 2085,
       "position": 1,
       "name": "Kellogg’s Chocos Fills",
-      "measure": "1 ¼cup"
+      "measure": "1 ¼ cups"
     },
     {
       "id": 19180,
       "recipe_id": 2085,
       "position": 2,
       "name": "chocolate ice cream",
-      "measure": "1 ½cup"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19181,
@@ -26815,28 +26689,28 @@
       "recipe_id": 2086,
       "position": 2,
       "name": "full cream milk",
-      "measure": "1 ½cup"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19188,
       "recipe_id": 2086,
       "position": 3,
       "name": "Kellogg’s Froot Loops",
-      "measure": "1 cup"
+      "measure": "1 cup + 2 tbsp"
     },
     {
       "id": 19189,
       "recipe_id": 2086,
       "position": 4,
       "name": "honey",
-      "measure": "1 ½tbsp"
+      "measure": "1 ½ tbsp"
     },
     {
       "id": 19190,
       "recipe_id": 2086,
       "position": 5,
       "name": "vanilla essence",
-      "measure": "½tsp"
+      "measure": "½ tsp"
     },
     {
       "id": 19191,
@@ -26844,13 +26718,6 @@
       "position": 6,
       "name": "whipping cream",
       "measure": "1/3 cup"
-    },
-    {
-      "id": 19192,
-      "recipe_id": 2086,
-      "position": 7,
-      "name": "Kellogg’s Froot Loops",
-      "measure": "2 tbsp"
     },
     {
       "id": 19194,
@@ -26871,7 +26738,7 @@
       "recipe_id": 2087,
       "position": 3,
       "name": "chocolate ice cream",
-      "measure": "1 ½cup"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19197,
@@ -26899,7 +26766,7 @@
       "recipe_id": 2087,
       "position": 7,
       "name": "whipping cream",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22124,
@@ -26941,7 +26808,7 @@
       "recipe_id": 2089,
       "position": 1,
       "name": "semolina",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19204,
@@ -26962,7 +26829,7 @@
       "recipe_id": 2089,
       "position": 4,
       "name": "raisins",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19207,
@@ -26982,15 +26849,15 @@
       "id": 19209,
       "recipe_id": 2089,
       "position": 7,
-      "name": "inch piece of raanbaa, cut into two pieces",
-      "measure": "6"
+      "name": "piece of raanbaa, cut into two pieces",
+      "measure": "6 inches"
     },
     {
       "id": 19210,
       "recipe_id": 2089,
       "position": 8,
-      "name": "inch piece of cinnamon, broken down to two",
-      "measure": "6"
+      "name": "piece of cinnamon, broken down to two",
+      "measure": "6 inches"
     },
     {
       "id": 19211,
@@ -27004,7 +26871,7 @@
       "recipe_id": 2089,
       "position": 10,
       "name": "ghee",
-      "measure": "2 ½tbsp."
+      "measure": "2 ½ tbsp."
     },
     {
       "id": 19213,
@@ -27025,7 +26892,7 @@
       "recipe_id": 2090,
       "position": 2,
       "name": "hot water",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19216,
@@ -27038,8 +26905,8 @@
       "id": 19217,
       "recipe_id": 2090,
       "position": 4,
-      "name": "+ 1/3 cup McCoy Teas Peach Naturally Infused Ceylon Ice Tea",
-      "measure": "1/2"
+      "name": "McCoy Teas Peach Naturally Infused Ceylon Ice Tea",
+      "measure": "⅚ cup"
     },
     {
       "id": 19218,
@@ -27067,21 +26934,21 @@
       "recipe_id": 2091,
       "position": 3,
       "name": "rose syrup",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19223,
       "recipe_id": 2091,
       "position": 4,
       "name": "vanilla essence",
-      "measure": "¼tsp."
+      "measure": "¼ tsp."
     },
     {
       "id": 19224,
       "recipe_id": 2091,
       "position": 5,
       "name": "water (for soaking the isbagulu)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19225,
@@ -27101,8 +26968,8 @@
       "id": 19227,
       "recipe_id": 2091,
       "position": 8,
-      "name": "grams vanilla ice cream",
-      "measure": "500"
+      "name": "vanilla ice cream",
+      "measure": "500 g"
     },
     {
       "id": 19228,
@@ -27150,15 +27017,15 @@
       "id": 19239,
       "recipe_id": 2093,
       "position": 1,
-      "name": "1-inch piece of ginger thinly sliced",
-      "measure": null
+      "name": "piece of ginger thinly sliced",
+      "measure": "1 inch"
     },
     {
       "id": 19240,
       "recipe_id": 2093,
       "position": 2,
-      "name": "3-inch cinnamon stick",
-      "measure": null
+      "name": "cinnamon stick",
+      "measure": "3 inches"
     },
     {
       "id": 19241,
@@ -27193,14 +27060,14 @@
       "recipe_id": 2093,
       "position": 7,
       "name": "honey",
-      "measure": "2 ½tbsp"
+      "measure": "2 ½ tbsp"
     },
     {
       "id": 22126,
       "recipe_id": 2093,
       "position": 8,
       "name": "vanilla essence",
-      "measure": "½tsp"
+      "measure": "½ tsp"
     },
     {
       "id": 22127,
@@ -27214,13 +27081,13 @@
       "recipe_id": 2093,
       "position": 10,
       "name": "Pascual Vive Soy Almond Milk (for frothing)",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 22129,
       "recipe_id": 2093,
       "position": 11,
-      "name": "of cinnamon powder (for topping)",
+      "name": "cinnamon powder (for topping)",
       "measure": "Apinch"
     },
     {
@@ -27228,7 +27095,7 @@
       "recipe_id": 2094,
       "position": 1,
       "name": "Milgro Full Cream Milk Powder",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19246,
@@ -27242,14 +27109,14 @@
       "recipe_id": 2094,
       "position": 3,
       "name": "vanilla ice cream",
-      "measure": "2 cup"
+      "measure": "2 cups"
     },
     {
       "id": 19248,
       "recipe_id": 2094,
       "position": 4,
       "name": "vanilla essence",
-      "measure": "½tsp"
+      "measure": "½ tsp"
     },
     {
       "id": 19249,
@@ -27277,27 +27144,20 @@
       "recipe_id": 2095,
       "position": 2,
       "name": "hot water",
-      "measure": "6 tbsp"
+      "measure": "6 tbsp + 1 cup"
     },
     {
       "id": 19253,
       "recipe_id": 2095,
       "position": 3,
       "name": "King Island 100% Pure Coconut Water",
-      "measure": "1 ½cup"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19254,
       "recipe_id": 2095,
       "position": 4,
       "name": "sugar",
-      "measure": "1 cup"
-    },
-    {
-      "id": 19255,
-      "recipe_id": 2095,
-      "position": 5,
-      "name": "hot water",
       "measure": "1 cup"
     },
     {
@@ -27319,28 +27179,28 @@
       "recipe_id": 2096,
       "position": 2,
       "name": "sweetened condensed milk",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19261,
       "recipe_id": 2096,
       "position": 3,
       "name": "Green Leaves Premium Rose Syrup",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19262,
       "recipe_id": 2096,
       "position": 4,
       "name": "vanilla essence",
-      "measure": "¼tsp"
+      "measure": "¼ tsp"
     },
     {
       "id": 22130,
       "recipe_id": 2096,
       "position": 5,
       "name": "water (for soaking the basil seeds)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22131,
@@ -27361,7 +27221,7 @@
       "recipe_id": 2096,
       "position": 8,
       "name": "vanilla ice cream",
-      "measure": "1 ½cups"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19263,
@@ -27382,7 +27242,7 @@
       "recipe_id": 2097,
       "position": 3,
       "name": "syrup from Choice Pineapple – Slices in Heavy Syrup can",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19266,
@@ -27403,7 +27263,7 @@
       "recipe_id": 2098,
       "position": 2,
       "name": "water",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19272,
@@ -27438,7 +27298,7 @@
       "recipe_id": 2098,
       "position": 7,
       "name": "vanilla ice cream",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19276,
@@ -27452,14 +27312,14 @@
       "recipe_id": 2099,
       "position": 2,
       "name": "cold water",
-      "measure": "1 ½cups"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19278,
       "recipe_id": 2099,
       "position": 3,
       "name": "vanilla ice cream",
-      "measure": "1 ½cups"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19279,
@@ -27480,7 +27340,7 @@
       "recipe_id": 2100,
       "position": 1,
       "name": "Sun Up – Pink Guava fruit base drink",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19282,
@@ -27535,8 +27395,8 @@
       "id": 19287,
       "recipe_id": 2101,
       "position": 3,
-      "name": "inch raanbaa (pandan leaf)",
-      "measure": "6"
+      "name": "raanbaa (pandan leaf)",
+      "measure": "6 inches"
     },
     {
       "id": 19288,
@@ -27564,7 +27424,7 @@
       "recipe_id": 2102,
       "position": 2,
       "name": "Green Leaves Premium Blueberry Syrup",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19292,
@@ -27585,21 +27445,21 @@
       "recipe_id": 2103,
       "position": 1,
       "name": "water",
-      "measure": "2 cup"
+      "measure": "2 cups"
     },
     {
       "id": 19298,
       "recipe_id": 2103,
       "position": 2,
-      "name": "inch piece of ginger sliced thinly",
-      "measure": "1"
+      "name": "piece of ginger sliced thinly",
+      "measure": "1 inch"
     },
     {
       "id": 19299,
       "recipe_id": 2103,
       "position": 3,
-      "name": "inch piece of cinnamon",
-      "measure": "3"
+      "name": "piece of cinnamon",
+      "measure": "3 inches"
     },
     {
       "id": 19300,
@@ -27620,7 +27480,7 @@
       "recipe_id": 2103,
       "position": 6,
       "name": "whole fennel seeds",
-      "measure": "¼tsp."
+      "measure": "¼ tsp."
     },
     {
       "id": 19303,
@@ -27662,7 +27522,7 @@
       "recipe_id": 2104,
       "position": 2,
       "name": "Sun Up – Mango Fruit Drink Base",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19309,
@@ -27676,14 +27536,14 @@
       "recipe_id": 2104,
       "position": 4,
       "name": "sugar",
-      "measure": "1 ½tbsp"
+      "measure": "1 ½ tbsp"
     },
     {
       "id": 19311,
       "recipe_id": 2104,
       "position": 5,
       "name": "cardamom powder",
-      "measure": "¼tsp"
+      "measure": "¼ tsp"
     },
     {
       "id": 19312,
@@ -27711,7 +27571,7 @@
       "recipe_id": 2105,
       "position": 2,
       "name": "water",
-      "measure": "3 ¼cups"
+      "measure": "3 ¼ cups"
     },
     {
       "id": 19316,
@@ -27725,21 +27585,21 @@
       "recipe_id": 2105,
       "position": 4,
       "name": "sugar (or to taste)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19318,
       "recipe_id": 2105,
       "position": 5,
-      "name": "inch piece raanbaa (pandan leaf)",
-      "measure": "6"
+      "name": "piece raanbaa (pandan leaf)",
+      "measure": "6 inches"
     },
     {
       "id": 19319,
       "recipe_id": 2105,
       "position": 6,
       "name": "thick coconut milk",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19320,
@@ -27753,7 +27613,7 @@
       "recipe_id": 2106,
       "position": 1,
       "name": "basil seeds",
-      "measure": "1 ½tsp"
+      "measure": "1 ½ tsp"
     },
     {
       "id": 19322,
@@ -27767,7 +27627,7 @@
       "recipe_id": 2106,
       "position": 3,
       "name": "full cream milk",
-      "measure": "1 ½cup"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19324,
@@ -27830,14 +27690,14 @@
       "recipe_id": 2108,
       "position": 1,
       "name": "Darina Instant Drink - Pineapple Flavour",
-      "measure": "1 ½tbsp"
+      "measure": "1 ½ tbsp"
     },
     {
       "id": 19334,
       "recipe_id": 2108,
       "position": 2,
       "name": "chilled water",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19335,
@@ -27886,14 +27746,14 @@
       "recipe_id": 2109,
       "position": 1,
       "name": "fresh lemon juice",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19339,
       "recipe_id": 2109,
       "position": 2,
       "name": "Vinut Aloe Vera Strawberry",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19340,
@@ -27928,7 +27788,7 @@
       "recipe_id": 2110,
       "position": 2,
       "name": "Sun-Up Blackcurrant fruit base drink",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22146,
@@ -27945,6 +27805,69 @@
       "measure": "2/3 cup"
     },
     {
+      "id": 22498,
+      "recipe_id": 2111,
+      "position": 1,
+      "name": "rice flour (we used coarse)",
+      "measure": "3 tbsp."
+    },
+    {
+      "id": 22499,
+      "recipe_id": 2111,
+      "position": 2,
+      "name": "water (for soaking the rice)",
+      "measure": "1/4 cup"
+    },
+    {
+      "id": 22500,
+      "recipe_id": 2111,
+      "position": 3,
+      "name": "medium sized green plantains (comes to 1 cup when chopped)",
+      "measure": "2"
+    },
+    {
+      "id": 22501,
+      "recipe_id": 2111,
+      "position": 4,
+      "name": "water for boiling the plantain",
+      "measure": "4 cups"
+    },
+    {
+      "id": 22502,
+      "recipe_id": 2111,
+      "position": 5,
+      "name": "water (for cooking the Kan’dhi)",
+      "measure": "1 1/2 cups"
+    },
+    {
+      "id": 22503,
+      "recipe_id": 2111,
+      "position": 6,
+      "name": "sugar (or to taste)",
+      "measure": "½ cup"
+    },
+    {
+      "id": 22504,
+      "recipe_id": 2111,
+      "position": 7,
+      "name": "pandan leaf",
+      "measure": "6 inches"
+    },
+    {
+      "id": 22505,
+      "recipe_id": 2111,
+      "position": 8,
+      "name": "thick coconut milk",
+      "measure": "½ cup"
+    },
+    {
+      "id": 22506,
+      "recipe_id": 2111,
+      "position": 9,
+      "name": "rosewater",
+      "measure": "1 tbsp."
+    },
+    {
       "id": 19349,
       "recipe_id": 2112,
       "position": 1,
@@ -27956,7 +27879,7 @@
       "recipe_id": 2112,
       "position": 2,
       "name": "mint leaves",
-      "measure": "5-6"
+      "measure": "5-6 + 3"
     },
     {
       "id": 19351,
@@ -27987,13 +27910,6 @@
       "measure": "3"
     },
     {
-      "id": 19355,
-      "recipe_id": 2112,
-      "position": 7,
-      "name": "mint leaves",
-      "measure": "3"
-    },
-    {
       "id": 19359,
       "recipe_id": 2113,
       "position": 1,
@@ -28005,14 +27921,14 @@
       "recipe_id": 2113,
       "position": 2,
       "name": "water (for soaking rice flour)",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19361,
       "recipe_id": 2113,
       "position": 3,
       "name": "water (for cooking kashikeyo)",
-      "measure": "1 ½cups"
+      "measure": "1 ½ cups"
     },
     {
       "id": 19362,
@@ -28025,8 +27941,8 @@
       "id": 19363,
       "recipe_id": 2113,
       "position": 5,
-      "name": "inches pandan",
-      "measure": "6"
+      "name": "pandan",
+      "measure": "6 inches"
     },
     {
       "id": 19364,
@@ -28040,21 +27956,21 @@
       "recipe_id": 2113,
       "position": 7,
       "name": "water (for the kan’dhi)",
-      "measure": "1 ½cups"
+      "measure": "1 ½ cups"
     },
     {
       "id": 22149,
       "recipe_id": 2113,
       "position": 8,
       "name": "sugar (or to taste)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22150,
       "recipe_id": 2113,
       "position": 9,
       "name": "thick coconut milk",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22151,
@@ -28068,7 +27984,7 @@
       "recipe_id": 2114,
       "position": 1,
       "name": "mint leaves",
-      "measure": "3"
+      "measure": "6"
     },
     {
       "id": 19371,
@@ -28110,7 +28026,7 @@
       "recipe_id": 2115,
       "position": 1,
       "name": "full cream milk",
-      "measure": "1/3 cup"
+      "measure": "2 ⅓ cups"
     },
     {
       "id": 19380,
@@ -28124,7 +28040,7 @@
       "recipe_id": 2115,
       "position": 3,
       "name": "sugar",
-      "measure": "2 tbsp"
+      "measure": "3 tbsp"
     },
     {
       "id": 19382,
@@ -28132,20 +28048,6 @@
       "position": 4,
       "name": "CBL Munchee Chocolate Puff biscuits",
       "measure": "12"
-    },
-    {
-      "id": 22152,
-      "recipe_id": 2115,
-      "position": 5,
-      "name": "full cream milk",
-      "measure": "2 cups"
-    },
-    {
-      "id": 22153,
-      "recipe_id": 2115,
-      "position": 6,
-      "name": "sugar",
-      "measure": "1 tbsp"
     },
     {
       "id": 22154,
@@ -28180,7 +28082,7 @@
       "recipe_id": 2116,
       "position": 2,
       "name": "sugar",
-      "measure": "1 ½tbsp."
+      "measure": "1 ½ tbsp."
     },
     {
       "id": 19385,
@@ -28222,7 +28124,7 @@
       "recipe_id": 2117,
       "position": 4,
       "name": "Green Leaves Premium Blueberry Syrup",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 22158,
@@ -28313,7 +28215,7 @@
       "recipe_id": 2119,
       "position": 6,
       "name": "sugar (or to taste)",
-      "measure": "1 ½tbsp."
+      "measure": "1 ½ tbsp."
     },
     {
       "id": 19404,
@@ -28355,7 +28257,7 @@
       "recipe_id": 2121,
       "position": 2,
       "name": "water (for the basil seeds)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19415,
@@ -28397,7 +28299,7 @@
       "recipe_id": 2121,
       "position": 8,
       "name": "vanilla ice-cream",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19421,
@@ -28431,8 +28333,8 @@
       "id": 19425,
       "recipe_id": 2122,
       "position": 4,
-      "name": "inches pandan (cut into 2 inch pieces)",
-      "measure": "12"
+      "name": "pandan (cut into 2 inch pieces)",
+      "measure": "12 inches"
     },
     {
       "id": 19426,
@@ -28446,14 +28348,14 @@
       "recipe_id": 2122,
       "position": 6,
       "name": "water (for soaking rice flour)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22164,
       "recipe_id": 2122,
       "position": 7,
       "name": "rice flour (fine)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22165,
@@ -28495,7 +28397,7 @@
       "recipe_id": 2123,
       "position": 4,
       "name": "full cream milk",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19432,
@@ -28516,7 +28418,7 @@
       "recipe_id": 2124,
       "position": 1,
       "name": "water",
-      "measure": "2 cup"
+      "measure": "2 cups"
     },
     {
       "id": 19437,
@@ -28537,7 +28439,7 @@
       "recipe_id": 2124,
       "position": 4,
       "name": "whole fennel seeds",
-      "measure": "¼tsp."
+      "measure": "¼ tsp."
     },
     {
       "id": 19440,
@@ -28649,14 +28551,14 @@
       "recipe_id": 2126,
       "position": 4,
       "name": "jasmine water (optional)",
-      "measure": "2 ½tbsp."
+      "measure": "2 ½ tbsp."
     },
     {
       "id": 19454,
       "recipe_id": 2126,
       "position": 5,
-      "name": "inches pandan (cut into 3 pieces)",
-      "measure": "6"
+      "name": "pandan (cut into 3 pieces)",
+      "measure": "6 inches"
     },
     {
       "id": 19455,
@@ -28670,7 +28572,7 @@
       "recipe_id": 2127,
       "position": 1,
       "name": "full cream milk",
-      "measure": "1/4 cup"
+      "measure": "2 ¼ cups"
     },
     {
       "id": 19461,
@@ -28684,7 +28586,7 @@
       "recipe_id": 2127,
       "position": 3,
       "name": "sugar",
-      "measure": "2 tbsp."
+      "measure": "3 tbsp"
     },
     {
       "id": 19463,
@@ -28692,20 +28594,6 @@
       "position": 4,
       "name": "Sunfeast Dark Fantasy Choco Fills (2 boxes)",
       "measure": "12"
-    },
-    {
-      "id": 19464,
-      "recipe_id": 2127,
-      "position": 5,
-      "name": "full cream milk",
-      "measure": "2 cups"
-    },
-    {
-      "id": 19465,
-      "recipe_id": 2127,
-      "position": 6,
-      "name": "sugar",
-      "measure": "1 tbsp."
     },
     {
       "id": 22169,
@@ -28726,7 +28614,7 @@
       "recipe_id": 2128,
       "position": 1,
       "name": "yoghurt",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19467,
@@ -28775,7 +28663,7 @@
       "recipe_id": 2128,
       "position": 8,
       "name": "granola",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 22171,
@@ -28803,7 +28691,7 @@
       "recipe_id": 2129,
       "position": 2,
       "name": "water",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19476,
@@ -28817,28 +28705,28 @@
       "recipe_id": 2129,
       "position": 4,
       "name": "full cream milk",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22173,
       "recipe_id": 2129,
       "position": 5,
       "name": "vanilla essence",
-      "measure": "½tsp"
+      "measure": "½ tsp"
     },
     {
       "id": 22174,
       "recipe_id": 2129,
       "position": 6,
       "name": "full cream milk (for making the foamed milk)",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19478,
       "recipe_id": 2130,
       "position": 1,
-      "name": "grams watermelon",
-      "measure": "600"
+      "name": "watermelon",
+      "measure": "600 g"
     },
     {
       "id": 19479,
@@ -28880,7 +28768,7 @@
       "recipe_id": 2131,
       "position": 3,
       "name": "honey",
-      "measure": "½tbsp"
+      "measure": "½ tbsp"
     },
     {
       "id": 19486,
@@ -28901,7 +28789,7 @@
       "recipe_id": 2132,
       "position": 1,
       "name": "pomegranate seeds",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19489,
@@ -28915,7 +28803,7 @@
       "recipe_id": 2132,
       "position": 3,
       "name": "orange juice (freshly squeezed)",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19491,
@@ -28936,7 +28824,7 @@
       "recipe_id": 2133,
       "position": 1,
       "name": "Supremo Caramel Butter Popcorn",
-      "measure": "1 1/3 cup"
+      "measure": "1 1/3 cups"
     },
     {
       "id": 19493,
@@ -29012,7 +28900,7 @@
       "id": 22176,
       "recipe_id": 2134,
       "position": 8,
-      "name": "of strawberry",
+      "name": "strawberry",
       "measure": "Aslice"
     },
     {
@@ -29027,7 +28915,7 @@
       "recipe_id": 2135,
       "position": 2,
       "name": "condensed milk",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 19509,
@@ -29041,28 +28929,14 @@
       "recipe_id": 2135,
       "position": 4,
       "name": "scoops vanilla ice cream",
-      "measure": "4"
+      "measure": "6"
     },
     {
       "id": 19511,
       "recipe_id": 2135,
       "position": 5,
       "name": "Horlicks",
-      "measure": "½cup"
-    },
-    {
-      "id": 19512,
-      "recipe_id": 2135,
-      "position": 6,
-      "name": "scoops vanilla ice cream",
-      "measure": "2"
-    },
-    {
-      "id": 19513,
-      "recipe_id": 2135,
-      "position": 7,
-      "name": "Horlicks",
-      "measure": "1 tsp."
+      "measure": "½ cup + 1 tsp."
     },
     {
       "id": 19514,
@@ -29118,7 +28992,7 @@
       "recipe_id": 2136,
       "position": 6,
       "name": "almonds",
-      "measure": "¼cup"
+      "measure": "¼ cup"
     },
     {
       "id": 22177,
@@ -29216,7 +29090,7 @@
       "recipe_id": 2139,
       "position": 2,
       "name": "Horlicks Chocolate Flavour",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19537,
@@ -29349,14 +29223,14 @@
       "recipe_id": 2142,
       "position": 1,
       "name": "lemons",
-      "measure": "1 ½"
+      "measure": "1 ½ ½"
     },
     {
       "id": 19554,
       "recipe_id": 2142,
       "position": 2,
       "name": "Green Leaves Raspberry Juice Cordial",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19555,
@@ -29377,7 +29251,7 @@
       "recipe_id": 2142,
       "position": 5,
       "name": "water (chilled)",
-      "measure": "2 cup"
+      "measure": "2 cups"
     },
     {
       "id": 22181,
@@ -29398,7 +29272,7 @@
       "recipe_id": 2143,
       "position": 2,
       "name": "ripe mango",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19560,
@@ -29517,7 +29391,7 @@
       "recipe_id": 2147,
       "position": 2,
       "name": "room temperature water (to soak the basil seeds)",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 19577,
@@ -29573,7 +29447,7 @@
       "recipe_id": 2148,
       "position": 5,
       "name": "Asia Farm Premium Fruit Punch Juice Cordial",
-      "measure": "½cup"
+      "measure": "½ cup"
     },
     {
       "id": 22188,
