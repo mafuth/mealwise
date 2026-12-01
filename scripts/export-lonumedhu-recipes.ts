@@ -20,16 +20,74 @@ type RecipeRecord = {
 	categories: string[];
 };
 
-const quantityPattern = /^(?<amount>(?:\d+\s*[⅛¼⅓½⅔¾⅜⅝⅞]|\d+\s+\d+\s*\/\s*\d+|\d+\s*[-–]\s*\d+|\d+\s*\/\s*\d+|[⅛¼⅓½⅔¾⅜⅝⅞]|\d+(?:\.\d+)?|one|two|three|four|five|a|an))(?<unit>\s*(?:cups?|tbsp\.?|tablespoons?|tsp\.?|teaspoons?|kg|g|ml|l|oz|ounces?|lb|pounds?|cloves?|cans?|packets?|pieces?|slices?|sprigs?|bunch(?:es)?|pinch(?:es)?))?(?=\s|$)\s*(?<name>.*)$/i;
+const amountPattern = '(?:\\d+\\s*[⅛¼⅓½⅔¾⅜⅝⅞⅙⅚]|\\d+\\s+\\d+\\s*\\/\\s*\\d+|\\d+\\s*[-–]\\s*\\d+|\\d+\\s*\\/\\s*\\d+|[⅛¼⅓½⅔¾⅜⅝⅞⅙⅚]|\\d+(?:\\.\\d+)?|one|two|three|four|five|a|an)';
+const unitPattern = '(?:cups?|tbsp\\.?|tablespoons?|tsp\\.?|teaspoons?|kg|grams?|g|ml|l|oz|ounces?|lb|pounds?|inch(?:es)?|cloves?|cans?|packets?|pieces?|slices?|sprigs?|bunch(?:es)?|pinch(?:es)?)';
+const quantityPattern = new RegExp(`^(?<amount>${amountPattern})(?<unit>(?:\\s+|[-–])?${unitPattern})?(?=\\s|$)\\s*(?<name>.*)$`, 'i');
+
+function amountValue(value: string): number | null {
+	const vulgar: Record<string, number> = { '⅛': 1 / 8, '⅙': 1 / 6, '¼': 1 / 4, '⅓': 1 / 3, '⅜': 3 / 8, '½': 1 / 2, '⅝': 5 / 8, '⅔': 2 / 3, '¾': 3 / 4, '⅚': 5 / 6, '⅞': 7 / 8 };
+	const text = value.trim().toLocaleLowerCase();
+	if (text in vulgar) return vulgar[text];
+	const wordNumbers: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5 };
+	if (text in wordNumbers) return wordNumbers[text];
+	const mixed = text.match(/^(\d+)\s+([\d]+)\s*\/\s*(\d+)$/);
+	if (mixed) return Number(mixed[1]) + Number(mixed[2]) / Number(mixed[3]);
+	const fraction = text.match(/^(\d+)\s*\/\s*(\d+)$/);
+	if (fraction) return Number(fraction[1]) / Number(fraction[2]);
+	const number = Number(text);
+	return Number.isFinite(number) ? number : null;
+}
+
+function formatAmount(value: number): string {
+	const fractions: Array<[number, string]> = [[1 / 8, '⅛'], [1 / 6, '⅙'], [1 / 4, '¼'], [1 / 3, '⅓'], [3 / 8, '⅜'], [1 / 2, '½'], [5 / 8, '⅝'], [2 / 3, '⅔'], [3 / 4, '¾'], [5 / 6, '⅚'], [7 / 8, '⅞']];
+	const whole = Math.floor(value + 1e-8);
+	const fraction = value - whole;
+	const found = fractions.find(([number]) => Math.abs(number - fraction) < 0.005);
+	return found ? `${whole || ''}${whole ? ' ' : ''}${found[1]}` : String(Math.round(value * 1000) / 1000);
+}
 
 function normalizeIngredient(raw: string): { raw: string; name: string; measure: string | null } {
-	const cleaned = raw.replace(/\s+/g, ' ').replace(/^[•*-]\s*/, '').trim();
+	const cleaned = raw.replace(/\u2044/g, '/').replace(/\s+/g, ' ').replace(/^[•*-]\s*/, '').trim();
 	const match = cleaned.match(quantityPattern);
 	const amount = match?.groups?.amount?.trim();
-	const unit = match?.groups?.unit?.trim();
-	const name = (match?.groups?.name || cleaned).replace(/\s+/g, ' ').trim();
-	const measure = [amount, unit?.trim()].filter(Boolean).join('').replace(/(\d)([A-Za-z])/g, '$1 $2') || null;
-	return { raw: cleaned, name: name || cleaned, measure };
+	const unit = match?.groups?.unit?.replace(/^[-–]/, '').trim();
+	let remainder = (match?.groups?.name || cleaned).replace(/\s+/g, ' ').trim();
+	let combinedAmount = amount;
+	let combinedUnit = unit?.trim();
+	// Some source entries encode a split quantity in one line ("2 tbsp + 1 tbsp").
+	// Sum same-unit terms here; preserve unlike units as separate measures.
+	const nextQuantity = new RegExp(`^\\s*\\+\\s*(?<amount>${amountPattern})(?<unit>\\s*${unitPattern})?(?=\\s|$)\\s*`, 'i');
+	const terms: Array<{ amount: number; unit: string }> = [];
+	const firstValue = amount ? amountValue(amount) : null;
+	if (firstValue !== null) terms.push({ amount: firstValue, unit: (combinedUnit ?? '').trim().toLocaleLowerCase() });
+	while (firstValue !== null && nextQuantity.test(remainder)) {
+		const next = remainder.match(nextQuantity)!;
+		const nextAmount = next.groups?.amount?.trim();
+		const nextValue = nextAmount ? amountValue(nextAmount) : null;
+		if (nextValue === null) break;
+		terms.push({ amount: nextValue, unit: (next.groups?.unit ?? '').trim().toLocaleLowerCase() });
+		remainder = remainder.slice(next[0].length).trim();
+	}
+	if (terms.length > 1) {
+		const grouped = new Map<string, number>();
+		for (const term of terms) grouped.set(term.unit, (grouped.get(term.unit) ?? 0) + term.amount);
+		const unitDisplay = new Map<string, string>();
+		if (unit) unitDisplay.set(unit.trim().toLocaleLowerCase(), unit.trim());
+		for (const match of cleaned.matchAll(new RegExp(`\\+\\s*${amountPattern}(?<unit>\\s*${unitPattern})?`, 'gi'))) {
+			if (match.groups?.unit) unitDisplay.set(match.groups.unit.trim().toLocaleLowerCase(), match.groups.unit.trim());
+		}
+		combinedAmount = [...grouped].map(([measureUnit, total]) => `${formatAmount(total)}${measureUnit ? ` ${unitDisplay.get(measureUnit) ?? measureUnit}` : ''}`).join(' + ');
+		combinedUnit = undefined;
+	}
+	const name = remainder
+		.replace(/\s*\((?=[^)]*\b(?:cups?|tbsp|tsp|tablespoons?|teaspoons?)\b)(?=[^)]*\b(?:for|to)\b)[^)]*\)/gi, '')
+		.replace(/^of\s+/i, '').replace(/\s+/g, ' ').trim();
+	const orphanedCloveUnit = !name && /^cloves?$/i.test(unit ?? '');
+	const measure = orphanedCloveUnit
+		? combinedAmount
+		: combinedUnit === undefined ? combinedAmount : [combinedAmount, combinedUnit].filter(Boolean).join('').replace(/(\d|[⅛¼⅓½⅔⅜⅝⅞])(?=[A-Za-z])/g, '$1 ');
+	const ingredientName = name || (orphanedCloveUnit ? (amountValue(amount ?? '') === 1 ? 'clove' : 'cloves') : cleaned);
+	return { raw: cleaned, name: ingredientName, measure: measure || null };
 }
 
 function recoverInstructionsFromIngredients(
@@ -56,6 +114,23 @@ function recoverInstructionsFromIngredients(
 			...new Set([...instructions, ...recovered.filter((step) => !headings.test(step))])
 		])
 	};
+}
+
+function recoverIngredientsFromInstructions(instructions: string[]): { ingredients: string[]; instructions: string[] } {
+	if (!instructions.length) return { ingredients: [], instructions };
+	const isIngredientLine = (line: string): boolean => {
+		const text = line.trim();
+		if (!text || /^(?:add|heat|put|place|mix|stir|pour|combine|bring|cook|bake|preheat|pre-heat|when|then|next|finally|once|remove|serve|drain|slice|chop|cut|grind|beat|whisk|rub|sift|cover|let|allow|prepare|transfer|sprinkle|season|fry|boil|melt)\b/i.test(text)) return false;
+		return /^(?:\d|[⅛¼⅓½⅔¾⅜⅝⅞⅙⅚])(?:\s|[./-]|$)/u.test(text) || /^(?:pinch|dash|some|a little)\s+(?:of\s+)?\w+/i.test(text);
+	};
+	let prefixCount = 0;
+	while (prefixCount < instructions.length && isIngredientLine(instructions[prefixCount])) prefixCount += 1;
+	let suffixStart = instructions.length;
+	while (suffixStart > 0 && isIngredientLine(instructions[suffixStart - 1])) suffixStart -= 1;
+	// Require a substantial uninterrupted list to avoid reclassifying procedural prose.
+	if (prefixCount >= 3) return { ingredients: instructions.slice(0, prefixCount), instructions: instructions.slice(prefixCount) };
+	if (instructions.length - suffixStart >= 3) return { ingredients: instructions.slice(suffixStart), instructions: instructions.slice(0, suffixStart) };
+	return { ingredients: [], instructions };
 }
 
 const sleep = (ms: number) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -139,10 +214,17 @@ async function extractRecipe(url: string): Promise<RecipeRecord> {
 		if (node.closest('footer, nav, .region-footer').length) { section = null; return; }
 		const label = node.text().replace(/\s+/g, ' ').trim();
 		if (/^serving size\s*:/i.test(label)) servingSize = label.replace(/^serving size\s*:\s*/i, '').trim() || null;
-		if (/^ingredients\s*:?$/i.test(label)) { section = 'ingredients'; return; }
+		const inlineIngredientList = label.match(/^ingredients\s*:\s*(.+)$/i);
+		if (inlineIngredientList) {
+			section = 'ingredients';
+			ingredients.push(...inlineIngredientList[1].split(/\s*•\s*/).map((item) => item.trim()).filter(Boolean));
+			return;
+		}
+		if (/^ingredients(?:\s+(?:for|under)\b.*)?\s*:?$/i.test(label)) { section = 'ingredients'; return; }
 		if (/^instructions\s*:?$/i.test(label)) { section = 'instructions'; return; }
 		if (/^recipe categories\s*:?$/i.test(label)) { section = null; return; }
 		if (/^for\s+.+$/i.test(label) && section === 'ingredients') return;
+		if (section === 'ingredients' && (/^[\p{L}\s(),'-]+:\s*$/u.test(label) || /^to cook\b/i.test(label))) return;
 		// Optional component headings (for example "Topping (optional)") belong to
 		// the ingredient section; their following lists are ingredients too.
 		if (section === 'ingredients' && /^(?:for\s+)?(?:topping|garnish|to serve|decoration)(?:\s*\([^)]*\))?\s*:?$/i.test(label)) return;
@@ -150,6 +232,11 @@ async function extractRecipe(url: string): Promise<RecipeRecord> {
 			const items = node.find('> li').map((__, li) => $(li).text().replace(/\s+/g, ' ').trim()).get().filter(Boolean);
 			if (section === 'ingredients') ingredients.push(...items);
 			if (section === 'instructions') instructions.push(...items);
+			// Older Lonumedhu pages often omit an Ingredients heading and place a
+			// quantity-led list between the serving size and Instructions heading.
+			if (section === null && !ingredients.length && items.length >= 3 && items.every((item) =>
+				/^(?:\d|[⅛¼⅓½⅔⅜⅝⅞]|pinch\b|dash\b)/u.test(item.trim())
+			)) ingredients.push(...items);
 			return;
 		}
 		if (/^Recipe Categories:/i.test(label)) {
@@ -164,23 +251,41 @@ async function extractRecipe(url: string): Promise<RecipeRecord> {
 	$('a[href^="/recipe-categories/"]').each((_, anchor) => categories.push($(anchor).text().trim()));
 
 	if (!title) throw new Error(`No title found at ${url}`);
+	if (!ingredients.length) {
+		const recoveredList = recoverIngredientsFromInstructions(instructions);
+		ingredients = recoveredList.ingredients;
+		instructions = recoveredList.instructions;
+	}
 	const recovered = recoverInstructionsFromIngredients(ingredients, instructions);
+	const cleanedIngredients = recovered.ingredients.filter((ingredient, index, list) => {
+		const current = typeof ingredient === 'string' ? ingredient : ingredient.raw;
+		const next = list[index + 1];
+		const nextText = typeof next === 'string' ? next : next?.raw ?? '';
+		// Subsection labels such as "Vanilla Juice Petty" precede a Makes: line;
+		// both are layout metadata, not ingredients.
+		return !/^makes?\s*:/i.test(current) && !(/^[\p{Lu}][\p{L}\s]+$/u.test(current) && /^makes?\s*:/i.test(nextText));
+	});
 	return {
 		title,
 		url,
 		image: image ? absoluteUrl(image, url) : null,
 		description,
 		servingSize,
-		ingredients: [...new Set(recovered.ingredients)].map(normalizeIngredient),
+		ingredients: cleanedIngredients.map(normalizeIngredient),
 		instructions: filterLonumedhuInstructions([...new Set(recovered.instructions)]),
 		categories: [...new Set(categories.filter(Boolean))]
 	};
 }
 
-const existingExport = process.argv.includes('--refresh-details')
+const onlyArg = process.argv.find((argument) => argument.startsWith('--only='));
+const onlyTitles = onlyArg ? onlyArg.slice('--only='.length).split('|').map((title) => title.trim()).filter(Boolean) : null;
+const existingExport = process.argv.includes('--refresh-details') || onlyTitles
 	? JSON.parse(await (await import('node:fs/promises')).readFile(outputPath, 'utf8')) as { recipes?: RecipeRecord[] }
 	: null;
-const urls = existingExport?.recipes?.map((recipe) => recipe.url) ?? await discoverRecipes();
+const selectedRecipes = existingExport?.recipes?.filter((recipe) => !onlyTitles || onlyTitles.includes(recipe.title)) ?? [];
+const urls = existingExport?.recipes
+	? (onlyTitles ? selectedRecipes.map((recipe) => recipe.url) : existingExport.recipes.map((recipe) => recipe.url))
+	: await discoverRecipes();
 const recipes: RecipeRecord[] = [];
 const failures: { url: string; error: string }[] = [];
 for (const [index, url] of urls.entries()) {
@@ -194,6 +299,9 @@ for (const [index, url] of urls.entries()) {
 }
 
 await mkdir(dirname(outputPath), { recursive: true });
-await writeFile(outputPath, `${JSON.stringify({ source: archiveUrl, extractedAt: new Date().toISOString(), totalDiscovered: urls.length, recipes, failures }, null, 2)}\n`, 'utf8');
-console.log(`Saved ${recipes.length}/${urls.length} recipes to ${outputPath}`);
+const finalRecipes = existingExport?.recipes && onlyTitles
+	? existingExport.recipes.map((existing) => recipes.find((recipe) => recipe.url === existing.url) ?? existing)
+	: recipes;
+await writeFile(outputPath, `${JSON.stringify({ source: archiveUrl, extractedAt: new Date().toISOString(), totalDiscovered: existingExport?.recipes?.length ?? urls.length, recipes: finalRecipes, failures }, null, 2)}\n`, 'utf8');
+console.log(`Saved ${recipes.length}/${urls.length} refreshed recipes (${finalRecipes.length} total) to ${outputPath}`);
 if (failures.length) console.warn(`${failures.length} recipe pages failed; details are in the output JSON.`);
