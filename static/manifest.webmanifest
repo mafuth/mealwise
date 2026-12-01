@@ -1,0 +1,14 @@
+{
+  "name": "Mealwise",
+  "short_name": "Mealwise",
+  "description": "Discover meals and drinks with Mealwise.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#315C45",
+  "icons": [
+    { "src": "/favicon-light.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
