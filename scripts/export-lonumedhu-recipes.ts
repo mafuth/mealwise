@@ -32,6 +32,32 @@ function normalizeIngredient(raw: string): { raw: string; name: string; measure:
 	return { raw: cleaned, name: name || cleaned, measure };
 }
 
+function recoverInstructionsFromIngredients(
+	ingredients: Array<string | RecipeRecord['ingredients'][number]>,
+	instructions: string[]
+): { ingredients: string[]; instructions: string[] } {
+	const firstInstruction = ingredients.findIndex((ingredient) => {
+		const text = typeof ingredient === 'string' ? ingredient.trim() : `${ingredient.raw} ${ingredient.name}`.trim();
+		return /^(?:instruction|instructions)\s*:?$/i.test(text) ||
+			(text.length <= 80 && /^[\p{L}\s(),'-]+:\s*$/u.test(text)) ||
+			(text.length > 20 && /^(?:first(?:ly)?|then|next|lastly|finally|add|heat|put|using|cut|chop|place|prepare|preheat|pre-heat|rub|dice|slice|coat|take|into\s+a|to\s+a|in\s+a|once|after|for\s+the|crush|make|marinate|blend|cook|fry|bring|combine|stir|pour|mix|drain|wash|remove|set|break|spread|cover|turn|serve|transfer|whisk|beat|sift|bake|line|let|melt|grease|sprinkle|season|press)\b/i.test(text));
+	});
+	if (firstInstruction < 0) return { ingredients, instructions };
+
+	const recovered = ingredients.slice(firstInstruction).map((ingredient) =>
+		typeof ingredient === 'string' ? ingredient.trim() : (ingredient.raw || ingredient.name).trim()
+	);
+	const headings = /^(?:instruction|instructions)\s*:?$|^[\p{L}\s]+:\s*$/iu;
+	return {
+		ingredients: ingredients.slice(0, firstInstruction).map((ingredient) =>
+			typeof ingredient === 'string' ? ingredient : ingredient.raw
+		),
+		instructions: filterLonumedhuInstructions([
+			...new Set([...instructions, ...recovered.filter((step) => !headings.test(step))])
+		])
+	};
+}
+
 const sleep = (ms: number) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 
 async function fetchPage(url: string): Promise<string> {
@@ -138,14 +164,15 @@ async function extractRecipe(url: string): Promise<RecipeRecord> {
 	$('a[href^="/recipe-categories/"]').each((_, anchor) => categories.push($(anchor).text().trim()));
 
 	if (!title) throw new Error(`No title found at ${url}`);
+	const recovered = recoverInstructionsFromIngredients(ingredients, instructions);
 	return {
 		title,
 		url,
 		image: image ? absoluteUrl(image, url) : null,
 		description,
 		servingSize,
-		ingredients: [...new Set(ingredients)].map(normalizeIngredient),
-		instructions: filterLonumedhuInstructions([...new Set(instructions)]),
+		ingredients: [...new Set(recovered.ingredients)].map(normalizeIngredient),
+		instructions: filterLonumedhuInstructions([...new Set(recovered.instructions)]),
 		categories: [...new Set(categories.filter(Boolean))]
 	};
 }
